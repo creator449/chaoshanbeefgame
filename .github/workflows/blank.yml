@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>牛肉丸捶打大赛</title>
+    <style>
+        body { margin:0; padding:20px; background:#8B4513; color:white; text-align:center; }
+        .meat { width:300px; height:200px; background:#A0522D; margin:20px auto; border-radius:10px; cursor:pointer; }
+        .counter { font-size:48px; margin:20px 0; }
+        .timer { font-size:36px; margin:10px 0; }
+        button { background:#FF6B35; color:white; border:none; padding:15px 30px; font-size:18px; border-radius:25px; margin:10px; }
+    </style>
+</head>
+<body>
+    <h1>🥩 潮汕牛肉丸捶打大赛 🥩</h1>
+    <div class="timer" id="timer">30秒</div>
+    <div class="counter" id="counter">0</div>
+    <div class="meat" id="meatArea">点击这里开始捶打！</div>
+    <button id="startBtn">开始游戏</button>
+    <div id="result" style="display:none; margin-top:20px;"></div>
+
+<script>
+let count = 0, timeLeft = 30, timerId = null, gameStarted = false;
+const counter=document.getElementById('counter'), timer=document.getElementById('timer'),
+startBtn=document.getElementById('startBtn'), meatArea=document.getElementById('meatArea'),
+result=document.getElementById('result');
+
+startBtn.addEventListener('click', startGame);
+meatArea.addEventListener('click', handleClick);
+
+function startGame() {
+    if(gameStarted) return;
+    gameStarted = true; count = 0; timeLeft = 30;
+    counter.textContent = count; timer.textContent = timeLeft + '秒';
+    result.style.display = 'none'; startBtn.disabled = true;
+    
+    timerId = setInterval(() => {
+        timeLeft--; timer.textContent = timeLeft + '秒';
+        if(timeLeft <= 0) endGame();
+    }, 1000);
+}
+
+function handleClick() {
+    if(!gameStarted) return;
+    count++; counter.textContent = count;
+    meatArea.style.transform = 'scale(0.98)';
+    setTimeout(() => meatArea.style.transform = 'scale(1)', 100);
+}
+
+function endGame() {
+    clearInterval(timerId); gameStarted = false;
+    startBtn.disabled = false; startBtn.textContent = '再玩一次';
+    result.style.display = 'block';
+    result.innerHTML = `<h2>成绩: ${count} 次</h2><p>${count >= 150 ? '功夫大师!' : count >= 100 ? '优秀!' : '加油!'}</p >`;
+}
+</script>
+</body>
+</html>
